@@ -3,12 +3,11 @@ set -e
 
 chmod 400 /app/conf/fetchmailrc
 
-# run fetchmail and configure it to deliver mail to postfix via smtp
-# this does not need to be authenticated because postfix implicitly trusts connections from localhost
+# run fetchmail and configure it to deliver mail directly to dovecot
 exec fetchmail \
     --daemon 300 \
     --nodetach \
     --nobounce \
-    --antispam 554 \
-    --smtphost localhost/25 \
+    --lmtp \
+    --smtphost /run/dovector/lmtp \
     -f /app/conf/fetchmailrc
