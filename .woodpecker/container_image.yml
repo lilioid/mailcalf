@@ -6,7 +6,6 @@ steps:
       - event: manual
     image: quay.io/containers/podman
     privileged: true
-    secrets: [ "FORGEJO_PACKAGES_ACCESS", "GITHUB_PACKAGES_ACCESS" ]
     commands:
       - podman build . -t mailcalf
       - podman save -o mailcalf.tar mailcalf
@@ -20,7 +19,11 @@ steps:
       - event: cron
         cron: periodic-rebuild
     image: quay.io/containers/skopeo
-    secrets: [ "FORGEJO_PACKAGES_ACCESS", "GITHUB_PACKAGES_ACCESS" ]
+    environment:
+      FORGEJO_PACKAGES_ACCESS:
+        from_secret: FORGEJO_PACKAGES_ACCESS
+      GITHUB_PACKAGES_ACCESS:
+        from_secret: GITHUB_PACKAGES_ACCESS
     commands:
       - skopeo copy --dest-username lilly --dest-password $FORGEJO_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://git.lly.sh/lilly/mailcalf
       - skopeo copy --dest-username lilioid --dest-password $GITHUB_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://ghcr.io/lilioid/mailcalf
