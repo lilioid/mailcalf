@@ -22,5 +22,5 @@ steps:
     image: quay.io/containers/skopeo
     secrets: [ "FORGEJO_PACKAGES_ACCESS", "GITHUB_PACKAGES_ACCESS" ]
     commands:
-      - skopeo copy --dest-username ftsell --dest-password $FORGEJO_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://git.lly.sh/ftsell/mailcalf
-      - skopeo copy --dest-username ftsell --dest-password $GITHUB_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://ghcr.io/ftsell/mailcalf
+      - skopeo copy --dest-username lilly --dest-password $FORGEJO_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://git.lly.sh/lilly/mailcalf
+      - skopeo copy --dest-username lilioid --dest-password $GITHUB_PACKAGES_ACCESS docker-archive:mailcalf.tar docker://ghcr.io/lilioid/mailcalf
