@@ -11,6 +11,13 @@
 | 4190 | sieve-manage | Management port for sieve-scripts |
 | 11334 | rspamd | HTTP server of the rspamd admin interface |
 
+**Persistence**
+
+This container requires persistent volumes at the following locations:
+
+- `/app/mail` for storing actual emails in maildir format
+- `/app/data` for various database e.g. spam filter learnings
+
 **Config Files**
 
 - `/app/conf/dovecot_local.conf`
