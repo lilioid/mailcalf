@@ -9,5 +9,5 @@ exec fetchmail \
     --nodetach \
     --nobounce \
     --lmtp \
-    --smtphost /run/dovector/lmtp \
+    --smtphost /run/dovecot/lmtp \
     -f /app/conf/fetchmailrc
