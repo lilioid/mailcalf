@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update &&\
     apt-get install -y --no-install-recommends ca-certificates \
       postfix \
-      dovecot-core dovecot-imapd dovecot-lmtpd dovecot-sieve dovecot-managesieved \
+      dovecot-core dovecot-imapd dovecot-lmtpd dovecot-ldap dovecot-sieve dovecot-managesieved \
       redis-server \
       rspamd \
       opendkim opendkim-tools \

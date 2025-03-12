@@ -4,6 +4,13 @@ passdb {
 }
 
 passdb {
+	driver = ldap
+	args = /app/conf/dovecot-ldap.conf.ext
+	mechanisms = plain login
+	skip = authenticated
+}
+
+passdb {
     driver = oauth2
     mechanisms = plain login
     args = /app/conf/dovecot-oauth2.conf.ext
