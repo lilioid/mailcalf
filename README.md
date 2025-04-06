@@ -22,33 +22,14 @@ This container requires persistent volumes at the following locations:
 
 - `/app/conf/dovecot_local.conf`
   A dovecot configuration file that is automatically included at the end of the container's configuration.
+  This file must contain at least one `passdb` block so that dovecot knows how to authenticate users.
     - [Dovecot Documentation Reference](https://doc.dovecot.org/)
+    - [Dovecot passdb Reference](https://doc.dovecot.org/latest/core/config/auth/passdb.html)
 
 - `/app/conf/postfix_local.cf`
   A postfix `main.cf` file that is automatically appended to the container's configuration.
     - [Postfix Documentation Reference](http://www.postfix.org/documentation.html)
     - [All main.cf parameters](http://www.postfix.org/postconf.5.html)
-
-- `/app/conf/dovecot-oauth2.conf.ext`
-  A json file which is used to configure Oauth2 password grant authentication.
-
-  Using this mechanism, it is possible to authenticate users via the SMTP/IMAP `PLAIN` or `LOGIN` schemes by passing
-  the password through to an oauth server supporting direct access grant.
-
-  The expected structure looks like this the following but more parameters are described in the [Dovecot Oauth2 documentation](https://doc.dovecot.org/configuration_manual/authentication/oauth2/):
-  ```
-  debug = no
-  grant_url = <the token endpoint>
-  introspection_url = <the token introspection endpoint>
-  client_id = <oauth2 client id>
-  client_secret = <oauth2 client secret>
-  introspection_mode = post
-  use_grant_password = yes
-  username_attribute = preferred_username
-  ```
-
-  The corresponding client configuration in keycloak needs to have *Direct Access Grants* and *Service Accounts*
-  enabled in order to work properly.
 
 - `/app/conf/postfix_virtual_alias_maps.txt`
   A berkeley db table which lists email address aliases ([Postfix reference](http://www.postfix.org/postconf.5.html#virtual_alias_maps)).
@@ -88,11 +69,6 @@ This container requires persistent volumes at the following locations:
   The private key with which dkim signatures will be made.
 
 - `/app/ssl/tls.crt` and `/app/ssl/tls.key` for TLS encryption.
-
-- `/app/conf/dovecot-extra.passwd` for extra users in addition to OAuth2 login.
-
-  The format is `<username>:<password>` where the password is encrypted.
-  An encryption with the configured format can be done using the `doveadm pw` CLI utility.
 
 - `/app/conf/fetchmailrc` for configuring fetchmail. See the 
   [documentation](https://www.fetchmail.info/fetchmail-man.html#keyword-option-summary) for the syntax of this file.
