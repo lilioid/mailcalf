@@ -14,7 +14,7 @@ RUN apt-get update &&\
     rm -rf /var/lib/apt/lists/* /etc/dovecot /etc/opendkim.conf
 
 # install s6 init system
-ARG S6_VERSION="v3.1.5.0"
+ARG S6_VERSION="v3.2.1.0"
 ADD https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-noarch.tar.xz /tmp
 RUN tar -C / -Jxpf /tmp/s6-overlay-noarch.tar.xz
 ADD https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-x86_64.tar.xz /tmp
