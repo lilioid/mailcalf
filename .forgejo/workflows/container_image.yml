@@ -1,0 +1,41 @@
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: "@weekly"
+
+jobs:
+  build-image:
+    runs-on: alpine-latest
+    steps:
+      - name: setup-docker
+        run: apk add --no-cache docker-cli docker-cli-buildx
+      
+      - name: checkout
+        uses: actions/checkout@v4
+        
+      - name: build-image
+        run: |
+          docker build . \
+            -t "mailcalf" \
+            --label "org.opencontainers.image.source=${{ forgejo.server_url }}/${{ forgejo.repository }}" \
+            --label "org.opencontainers.image.licenses=Apache-2.0" \
+            --label "org.opencontainers.image.title=mailcalf" \
+            --label "org.opencontainers.image.description=Mailserver inspired by mailcow but stripped down"
+
+      - name: push-image
+        if: forgejo.ref_name == 'main'
+        run: |-
+          docker login -u lilly -p "${{ secrets.HANSE_PACKAGES_ACCESS }}" git.hanse.de
+          docker login -u lilioid -p "${{ secrets.GH_PACKAGES_ACCESS }}" ghcr.io
+
+          function publish() {
+            echo "publishing $1"
+            docker tag "mailcalf" "$1"
+            docker push "$1"
+          }
+
+          publish "git.hanse.de/${{ forgejo.repository }}:latest"
+          publish "ghcr.io/lilioid/mailcalf:latest"
+          
