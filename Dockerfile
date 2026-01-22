@@ -1,4 +1,4 @@
-FROM docker.io/debian:12-slim
+FROM docker.io/debian:13-slim
 
 # install required software
 ENV DEBIAN_FRONTEND=noninteractive
